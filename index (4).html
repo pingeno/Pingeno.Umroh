@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="id"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMDc2NTY2MTU0NDUwOTk5ODM2MyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzg5OTE4ZjAxMjlhODRhYzNfS2F0YWxvZyBQYWtldCBVbXJvaC5odG1sLTgzNSJ9LCJleHAiOjE3OTU5NzIzODQsImlhdCI6MTc5NTk2ODc4NCwiYWxnIjoiUlMyNTYifQ.OBkrTYQpNokqUI7648JEVxarqljT5X1jUsLl3_yMxObavwK3gNBI-KgF1TM68gmqxvl-tf-1Io1dvsRf3NesspD_-xvVVHKuVkatuxpTJTj4xEa51WoCRGB3QunNbgbL2SnwL3cMttli-Q8DcaqwEfXRShWMx_g7RTf7KqFK54h4ysFUzqfHuYF25NyFv6wWLaZwn31YlYC0hzNP64FWNsbMi4QyDoBGXbNYUirPJeNxnoSssjQIwUHtbqRQji-d0pJGKoo5ZoeD9ye6NsLiyxC6EHcM6mCIaa0QFyilawwDoNRrB-WGspkRNOl-lzz5f2XQVfAt_lKFuKHK_MncdA","c_89918f0129a84ac3_Katalog Paket Umroh.html-835")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Paket Umroh | Nama Travel Umroh Anda</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            onyx: '#141414',
+            gold: {
+              300: '#F3D77A',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59024',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style id="customStyles">
+    /* Menyembunyikan scrollbar pada deretan filter chip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body {
+      background-color: #0A0A0A;
+      color: #F5F2EB;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-black">
+
+  <!-- Bar Navigasi Atas (Sederhana & Minimalis) -->
+  <nav class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 min-w-0">
+        <div id="navLogo" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-lg shrink-0 bg-gold-500/15">🕋</div>
+        <span id="navBrand" class="text-sm font-bold text-gold-400 truncate max-w-[190px]">Nama Travel Umroh Anda</span>
+      </div>
+      <!-- Tombol Beralih Mode Admin / Jamaah -->
+      <button id="adminToggleBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-gold-500/40 text-gold-400 hover:bg-gold-500/15 transition flex items-center gap-1.5 shrink-0">
+        <span id="adminToggleIcon">🔐</span>
+        <span id="adminToggleText">Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Banner Indikator Saat Mode Admin Aktif -->
+  <div id="adminBanner" class="bg-gold-500/15 border-b border-gold-500/40 hidden">
+    <div class="max-w-md mx-auto px-4 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs text-gold-300 font-medium">
+          🛠️ <b>Mode Admin Aktif</b>
+        </div>
+        <button id="downloadIndexBtn" type="button" class="text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-lg hover:bg-emerald-500 transition font-bold flex items-center gap-1">
+          <span>⬇️</span>
+          <span>Download index.html</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="openSettingsBtn" type="button" class="flex-1 text-xs bg-onyx border border-gold-500/40 text-gold-400 px-2.5 py-1.5 rounded-lg hover:bg-gold-500/20 transition font-semibold">
+          ⚙️ Info Travel &amp; Logo
+        </button>
+        <button id="openAddPkgBtn" type="button" class="flex-1 text-xs bg-gold-500 text-black px-2.5 py-1.5 rounded-lg hover:bg-gold-400 transition font-bold">
+          + Tambah Paket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kontainer Utama (Mobile-First 480px) -->
+  <main class="max-w-md mx-auto px-4 pt-6 pb-28">
+
+    <!-- Bagian Hero -->
+    <header class="text-center pb-4">
+      <div id="heroLogo" class="w-[76px] h-[76px] rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-black flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg shadow-gold-500/20 ring-4 ring-gold-500/15 overflow-hidden">🕋</div>
+      <h1 id="brandTitle" class="text-2xl font-extrabold tracking-tight text-white mb-1">Nama Travel Umroh Anda</h1>
+      <p id="brandSub" class="text-sm text-stone-400 mb-4">Umroh nyaman, sesuai sunnah, pembimbing berpengalaman</p>
+
+      <!-- Lencana Keunggulan -->
+      <div class="flex flex-wrap justify-center gap-2 mb-5">
+        <span class="text-xs px-3 py-1.5 rounded-full bg-onyx border border-gold-500/25 text-stone-200">
+          🛡️ PPIU Resmi Kemenag
+        </span>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-onyx border border-gold-500/25 text-stone-200">
+          ✈️ Keberangkatan Terjadwal
+        </span>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-onyx border border-gold-500/25 text-stone-200">
+          🤝 Pendampingan Penuh
+        </span>
+      </div>
+
+      <a id="waTop" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-black font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 active:scale-[0.99] transition" href="https://wa.me/6281234567890?text=Assalamu%E2%80%99alaikum%2C%20saya%20ingin%20tanya%20paket%20umroh.">
+        <span>💬</span>
+        <span>Konsultasi Gratis via WhatsApp</span>
+      </a>
+    </header>
+
+    <!-- Daftar Paket Umroh -->
+    <section class="mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-gold-400">Pilihan Paket Umroh</h2>
+        <span id="pkgCount" class="text-xs text-stone-400">4 paket</span>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div id="chips" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar mb-3"></div>
+
+      <!-- Loading Indicator -->
+      <div id="loadingState" class="text-center py-10 text-stone-400 text-sm hidden">
+        Memuat katalog paket...
+      </div>
+
+      <!-- Container Kartu Paket -->
+      <div id="list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- Informasi Fasilitas & FAQ -->
+    <section class="mt-8 space-y-2.5">
+      <h2 class="text-lg font-bold text-gold-400 mb-2">Informasi Paket</h2>
+
+      <details open="" class="group bg-onyx border border-gold-500/20 rounded-xl p-3.5">
+        <summary class="cursor-pointer font-semibold text-sm text-stone-100 list-none flex items-center justify-between">
+          <span>Sudah Termasuk (Fasilitas)</span>
+          <span class="text-gold-400 text-xs group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <ul class="mt-2.5 space-y-1.5 pl-4 list-disc text-xs text-stone-400 leading-relaxed">
+          <li>Tiket pesawat PP &amp; visa umroh</li>
+          <li>Hotel &amp; makan di Mekkah dan Madinah</li>
+          <li>Bus AC, city tour, tour leader &amp; muthawif</li>
+          <li>Manasik, perlengkapan umroh, asuransi</li>
+        </ul>
+      </details>
+
+      <details class="group bg-onyx border border-gold-500/20 rounded-xl p-3.5">
+        <summary class="cursor-pointer font-semibold text-sm text-stone-100 list-none flex items-center justify-between">
+          <span>Belum Termasuk</span>
+          <span class="text-gold-400 text-xs group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <ul class="mt-2.5 space-y-1.5 pl-4 list-disc text-xs text-stone-400 leading-relaxed">
+          <li>Koper, vaksin meningitis, pembuatan paspor</li>
+          <li>Pengeluaran pribadi selama perjalanan</li>
+        </ul>
+      </details>
+
+      <details class="group bg-onyx border border-gold-500/20 rounded-xl p-3.5">
+        <summary class="cursor-pointer font-semibold text-sm text-stone-100 list-none flex items-center justify-between">
+          <span>Wanita tanpa mahram bisa berangkat?</span>
+          <span class="text-gold-400 text-xs group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <ul class="mt-2.5 space-y-1.5 pl-4 list-disc text-xs text-stone-400 leading-relaxed">
+          <li>Wanita wajib didampingi mahram. Khusus umroh pertama atau sesuai ketentuan terbaru, silakan konsultasikan dengan tim kami.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Ajakan Konsultasi Bawah -->
+    <section class="mt-8 text-center bg-onyx border border-gold-500/25 rounded-2xl p-5">
+      <h2 class="text-base font-bold text-white mb-1">Bingung Pilih Paket?</h2>
+      <p class="text-xs text-stone-400 mb-4">Tim kami siap membantu mencarikan jadwal &amp; paket terbaik untuk Anda.</p>
+      <a id="waBottom" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-gold-500 text-gold-400 font-bold text-sm hover:bg-gold-500 hover:text-black transition" href="https://wa.me/6281234567890?text=Assalamu%E2%80%99alaikum%2C%20saya%20ingin%20tanya%20paket%20umroh.">
+        <span>💬</span>
+        <span>Chat Tim Kami Sekarang</span>
+      </a>
+    </section>
+
+    <!-- Catatan Kaki -->
+    <footer class="mt-6 text-center text-xs text-stone-500 space-y-1">
+      <p>Harga dan jadwal dapat berubah sewaktu-waktu. Hubungi kami untuk info seat terbaru.</p>
+      <p>Nomor Izin PPIU: <span id="ppiuText" class="text-stone-400 font-medium">[isi nomor izin]</span></p>
+    </footer>
+  </main>
+
+  <!-- Tombol WhatsApp Mengambang di Bawah -->
+  <div id="stickyWaWrap" class="fixed left-0 right-0 bottom-0 z-20 px-4 pt-4 pb-3 bg-gradient-to-t from-obsidian via-obsidian/95 to-transparent">
+    <div class="max-w-md mx-auto">
+      <a id="waFloat" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-black font-bold text-sm shadow-xl shadow-black/70 hover:brightness-110 transition" href="https://wa.me/6281234567890?text=Assalamu%E2%80%99alaikum%2C%20saya%20ingin%20tanya%20paket%20umroh.">
+        <span>💬</span>
+        <span>Tanya Paket via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: LOGIN ADMIN (PIN)
+       ========================================================= -->
+  <div id="pinModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-onyx border border-gold-500/35 rounded-2xl w-full max-w-xs p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-gold-400 mb-1">Masuk Mode Admin</h3>
+      <p class="text-xs text-stone-400 mb-4">Masukkan PIN admin untuk mengedit katalog paket. (Default: <b class="text-stone-200">1234</b>)</p>
+      <form id="pinForm" class="space-y-3">
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" required="" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold-500/30 text-white text-center text-lg tracking-widest focus:outline-none focus:border-gold-400">
+        <p id="pinError" class="hidden text-xs text-red-400 text-center">PIN salah. Silakan coba lagi.</p>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-300 text-xs font-semibold hover:bg-stone-700 transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 text-black text-xs font-bold hover:bg-gold-400 transition">
+            Masuk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: TAMBAH / EDIT PAKET UMROH
+       ========================================================= -->
+  <div id="pkgModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-onyx border border-gold-500/35 rounded-2xl w-full max-w-sm p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="pkgModalTitle" class="text-base font-bold text-gold-400">Tambah Paket Baru</h3>
+        <button id="closePkgModal" type="button" class="text-stone-400 hover:text-white text-lg leading-none">×</button>
+      </div>
+      <form id="pkgForm" class="space-y-3 text-xs">
+        <input type="hidden" id="pkgId">
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Nama Paket</label>
+          <input id="pkgName" type="text" required="" placeholder="Contoh: Umroh Reguler 9 Hari" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Kategori / Tipe</label>
+            <input id="pkgType" type="text" required="" placeholder="Reguler / Spesial / VIP" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Durasi (Hari)</label>
+            <input id="pkgDays" type="number" min="1" required="" placeholder="9" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Tanggal Keberangkatan</label>
+          <input id="pkgDate" type="text" required="" placeholder="Contoh: 14 Februari 2027" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Maskapai</label>
+            <input id="pkgAirline" type="text" required="" placeholder="Saudia / Garuda" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Hotel</label>
+            <input id="pkgHotel" type="text" required="" placeholder="Bintang 4 / 5" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Harga (Rp)</label>
+            <input id="pkgPrice" type="number" min="0" required="" placeholder="29900000" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Info Seat</label>
+            <input id="pkgSeat" type="text" required="" placeholder="Sisa 8 seat" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="cancelPkgBtn" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-300 font-semibold hover:bg-stone-700 transition">
+            Batal
+          </button>
+          <button type="submit" id="savePkgBtn" class="flex-1 py-2.5 rounded-xl bg-gold-500 text-black font-bold hover:bg-gold-400 transition">
+            Simpan Paket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: PENGATURAN INFO TRAVEL (ADMIN)
+       ========================================================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-onyx border border-gold-500/35 rounded-2xl w-full max-w-sm p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-gold-400">Pengaturan Info Travel</h3>
+        <button id="closeSettingsModal" type="button" class="text-stone-400 hover:text-white text-lg leading-none">×</button>
+      </div>
+      <form id="settingsForm" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-stone-300 mb-1.5 font-medium">Logo Travel (Foto / Gambar)</label>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-obsidian border border-stone-700">
+            <div id="cfgLogoPreview" class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-black flex items-center justify-center text-xl overflow-hidden shrink-0 ring-2 ring-gold-500/30">
+              🕋
+            </div>
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <label for="cfgLogoFile" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-gold-500 text-black font-bold hover:bg-gold-400 transition">
+                  📷 Pilih Foto
+                </label>
+                <button type="button" id="resetLogoBtn" class="px-2.5 py-1.5 rounded-lg bg-stone-800 text-stone-300 font-semibold hover:bg-stone-700 transition">
+                  Reset
+                </button>
+                <input id="cfgLogoFile" type="file" accept="image/*" class="hidden">
+              </div>
+              <input id="cfgLogoUrl" type="text" placeholder="Atau tempel link (URL) foto di sini" class="w-full px-2.5 py-1.5 rounded-lg bg-onyx border border-stone-700 text-white text-[11px] focus:outline-none focus:border-gold-400">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Nama Travel</label>
+          <input id="cfgBrand" type="text" required="" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Tagline / Subjudul</label>
+          <input id="cfgSub" type="text" required="" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Nomor WhatsApp (Format 62...)</label>
+          <input id="cfgWa" type="text" required="" placeholder="6281234567890" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Pesan WhatsApp Default</label>
+          <input id="cfgWaText" type="text" required="" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">Nomor Izin PPIU</label>
+          <input id="cfgPpiu" type="text" required="" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1 font-medium">PIN Admin</label>
+          <input id="cfgPin" type="text" required="" placeholder="1234" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-stone-700 text-white focus:outline-none focus:border-gold-400">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="cancelSettingsBtn" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-300 font-semibold hover:bg-stone-700 transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 text-black font-bold hover:bg-gold-400 transition">
+            Simpan Info
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: KONFIRMASI HAPUS (PENGGANTI confirm())
+       ========================================================= -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-onyx border border-red-500/35 rounded-2xl w-full max-w-xs p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-red-400 mb-1">Hapus Paket?</h3>
+      <p id="deleteMsg" class="text-xs text-stone-300 mb-4">Paket ini akan dihapus dari katalog jamaah.</p>
+      <div class="flex gap-2">
+        <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-300 text-xs font-semibold hover:bg-stone-700 transition">
+          Batal
+        </button>
+        <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-500 transition">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-gold-500 text-black text-xs font-bold shadow-lg hidden">Mode Admin Aktif</div>
+
+  <!-- =========================================================
+       LOGIKA APLIKASI & PENYIMPANAN DATA
+       ========================================================= -->
+  <script id="appScript" type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ====== DATA DEFAULT AWAL (OTOMATIS TERISI SAAT DOWNLOAD index.html) ======
+    /*__EXPORT_DATA_START__*/
+    const DEFAULT_CONFIG = {
+  "brand": "Nama Travel Umroh Anda",
+  "sub": "Umroh nyaman, sesuai sunnah, pembimbing berpengalaman",
+  "wa": "6281234567890",
+  "waText": "Assalamu’alaikum, saya ingin tanya paket umroh.",
+  "ppiu": "[isi nomor izin]",
+  "pin": "1234",
+  "logo": "",
+  "version": 1795968909514
+};
+
+    const DEFAULT_PACKAGES = [
+  {
+    "id": "pkg-1",
+    "name": "Umroh Reguler 9 Hari",
+    "type": "Reguler",
+    "date": "14 Februari 2027",
+    "days": 9,
+    "airline": "Saudia",
+    "hotel": "Bintang 4",
+    "price": 29900000,
+    "seat": "Sisa 8 seat"
+  },
+  {
+    "id": "pkg-2",
+    "name": "Umroh Awal Ramadhan",
+    "type": "Spesial",
+    "date": "10 Maret 2027",
+    "days": 12,
+    "airline": "Garuda Indonesia",
+    "hotel": "Bintang 5",
+    "price": 41500000,
+    "seat": "Sisa 5 seat"
+  },
+  {
+    "id": "pkg-3",
+    "name": "Umroh Hemat 9 Hari",
+    "type": "Reguler",
+    "date": "2 April 2027",
+    "days": 9,
+    "airline": "Lion Air",
+    "hotel": "Bintang 3",
+    "price": 26500000,
+    "seat": "Sisa 12 seat"
+  },
+  {
+    "id": "pkg-4",
+    "name": "Umroh Plus Thaif",
+    "type": "Spesial",
+    "date": "20 Mei 2027",
+    "days": 12,
+    "airline": "Saudia",
+    "hotel": "Bintang 4",
+    "price": 34900000,
+    "seat": "Sisa 10 seat"
+  }
+];
+    /*__EXPORT_DATA_END__*/
+
+    const LS_CFG_KEY = "umroh_katalog_config_v1";
+    const LS_PKG_KEY = "umroh_katalog_packages_v1";
+
+    // ====== STATE APLIKASI ======
+    let config = { ...DEFAULT_CONFIG };
+    let packages = [...DEFAULT_PACKAGES];
+    let activeType = "Semua";
+    let isAdmin = false;
+    let pendingDeleteId = null;
+
+    // Firebase state (opsional jika lingkungan menyediakan konfigurasi Firebase)
+    let db = null;
+    let useCloud = false;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "umroh-katalog";
+
+    // ====== UTILITAS ======
+    function waLink(text) {
+      const cleanWa = String(config.wa || "").replace(/[^0-9]/g, "");
+      return "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(text || config.waText || "");
+    }
+
+    function formatRp(num) {
+      const n = Number(num) || 0;
+      return "Rp " + n.toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    // ====== PENYIMPANAN LOKAL & CLOUD ======
+    function loadFromLocal() {
+      try {
+        const savedCfgRaw = localStorage.getItem(LS_CFG_KEY);
+        if (savedCfgRaw) {
+          const parsedCfg = JSON.parse(savedCfgRaw);
+          const localVer = Number(parsedCfg.version || 0);
+          const fileVer = Number(DEFAULT_CONFIG.version || 0);
+          // Jika file index.html yang baru diunggah lebih baru dari cache lokal, pakai data terbaru dari file
+          if (fileVer > localVer) {
+            config = { ...DEFAULT_CONFIG };
+            packages = [...DEFAULT_PACKAGES];
+            saveToLocal();
+            return;
+          }
+          config = { ...DEFAULT_CONFIG, ...parsedCfg };
+        }
+        const savedPkgs = localStorage.getItem(LS_PKG_KEY);
+        if (savedPkgs) {
+          const parsed = JSON.parse(savedPkgs);
+          if (Array.isArray(parsed)) packages = parsed;
+        }
+      } catch (err) {
+        console.warn("Gagal membaca localStorage:", err);
+      }
+    }
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(LS_CFG_KEY, JSON.stringify(config));
+        localStorage.setItem(LS_PKG_KEY, JSON.stringify(packages));
+      } catch (err) {
+        console.warn("Gagal menyimpan ke localStorage:", err);
+      }
+    }
+
+    async function saveConfigData(newCfg) {
+      config = { ...config, ...newCfg };
+      saveToLocal();
+      renderConfig();
+      if (useCloud && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "settings", "config"), config);
+        } catch (err) {
+          console.error("Gagal simpan config ke cloud:", err);
+        }
+      }
+      showToast("Info travel tersimpan!");
+    }
+
+    async function savePackageData(pkgObj, editId) {
+      if (editId) {
+        if (useCloud && db) {
+          try {
+            await updateDoc(doc(db, "artifacts", appId, "public", "data", "packages", editId), pkgObj);
+          } catch (err) {
+            console.error("Gagal update paket di cloud:", err);
+          }
+        }
+        packages = packages.map(p => (p.id === editId ? { ...pkgObj, id: editId } : p));
+        saveToLocal();
+        renderAllPackages();
+        showToast("Paket diperbarui!");
+      } else {
+        let newId = "pkg-" + Date.now();
+        if (useCloud && db) {
+          try {
+            const ref = await addDoc(collection(db, "artifacts", appId, "public", "data", "packages"), pkgObj);
+            newId = ref.id;
+          } catch (err) {
+            console.error("Gagal tambah paket di cloud:", err);
+          }
+        }
+        if (!packages.some(p => p.id === newId)) {
+          packages.push({ ...pkgObj, id: newId });
+        }
+        saveToLocal();
+        renderAllPackages();
+        showToast("Paket baru ditambahkan!");
+      }
+    }
+
+    async function deletePackageData(id) {
+      if (useCloud && db) {
+        try {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "packages", id));
+        } catch (err) {
+          console.error("Gagal hapus paket di cloud:", err);
+        }
+      }
+      packages = packages.filter(p => p.id !== id);
+      saveToLocal();
+      renderAllPackages();
+      showToast("Paket dihapus!");
+    }
+
+    // ====== EKSPOR / DOWNLOAD FILE index.html ======
+    function downloadIndexHtml() {
+      try {
+        const exportCfg = { ...config, version: Date.now() };
+        const exportPkgs = packages.map(p => ({ ...p }));
+
+        // Salin struktur dokumen dan bersihkan state tampilan sementara
+        const docClone = document.documentElement.cloneNode(true);
+
+        // Hapus tag <style> tambahan hasil injeksi runtime Tailwind CDN
+        docClone.querySelectorAll("head style").forEach(st => {
+          if (st.id !== "customStyles") st.remove();
+        });
+
+        // Pastikan mode awal saat dibuka jamaah adalah Tampilan Jamaah (bukan Admin)
+        const banner = docClone.querySelector("#adminBanner");
+        if (banner) banner.classList.add("hidden");
+        const toggleIcon = docClone.querySelector("#adminToggleIcon");
+        if (toggleIcon) toggleIcon.textContent = "🔐";
+        const toggleText = docClone.querySelector("#adminToggleText");
+        if (toggleText) toggleText.textContent = "Admin";
+
+        // Sembunyikan semua modal & toast
+        ["pinModal", "pkgModal", "settingsModal", "deleteModal", "toast"].forEach(id => {
+          const el = docClone.querySelector("#" + id);
+          if (el) el.classList.add("hidden");
+        });
+
+        // Bersihkan elemen dinamis agar di-render segar saat dibuka
+        const listEl = docClone.querySelector("#list");
+        if (listEl) listEl.innerHTML = "";
+        const chipsEl = docClone.querySelector("#chips");
+        if (chipsEl) chipsEl.innerHTML = "";
+
+        // Tanamkan data terbaru (config + logo + daftar paket) ke dalam script
+        const scriptEl = docClone.querySelector("#appScript");
+        if (scriptEl) {
+          const safeCfgJson = JSON.stringify(exportCfg, null, 2).replace(/<\/script>/gi, "<\\/script>");
+          const safePkgJson = JSON.stringify(exportPkgs, null, 2).replace(/<\/script>/gi, "<\\/script>");
+          const replacement =
+            "/*__EXPORT_DATA_START__*/\n" +
+            "    const DEFAULT_CONFIG = " + safeCfgJson + ";\n\n" +
+            "    const DEFAULT_PACKAGES = " + safePkgJson + ";\n" +
+            "    /*__EXPORT_DATA_END__*/";
+
+          scriptEl.textContent = scriptEl.textContent.replace(
+            /\/\*__EXPORT_DATA_START__\*\/[\s\S]*?\/\*__EXPORT_DATA_END__\*\//,
+            replacement
+          );
+        }
+
+        const htmlOutput = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([htmlOutput], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast("File index.html berhasil diunduh!");
+      } catch (err) {
+        console.error("Gagal mengunduh index.html:", err);
+        showToast("Gagal membuat file index.html");
+      }
+    }
+
+    // ====== RENDER TAMPILAN ======
+    function renderLogoInto(el, logoSrc, altText) {
+      if (!el) return;
+      if (logoSrc) {
+        const img = document.createElement("img");
+        img.src = logoSrc;
+        img.alt = altText || "Logo Travel";
+        img.className = "w-full h-full object-cover";
+        img.onerror = () => {
+          el.textContent = "🕋";
+        };
+        el.innerHTML = "";
+        el.appendChild(img);
+      } else {
+        el.textContent = "🕋";
+      }
+    }
+
+    function compressLogoImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 256;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderConfig() {
+      document.title = "Paket Umroh | " + config.brand;
+      document.getElementById("navBrand").textContent = config.brand;
+      document.getElementById("brandTitle").textContent = config.brand;
+      document.getElementById("brandSub").textContent = config.sub;
+      document.getElementById("ppiuText").textContent = config.ppiu;
+      renderLogoInto(document.getElementById("heroLogo"), config.logo, config.brand);
+      renderLogoInto(document.getElementById("navLogo"), config.logo, config.brand);
+
+      ["waTop", "waBottom", "waFloat"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waLink();
+      });
+    }
+
+    function renderChips() {
+      const chipsEl = document.getElementById("chips");
+      const uniqueTypes = ["Semua", ...new Set(packages.map(p => p.type).filter(Boolean))];
+      if (!uniqueTypes.includes(activeType)) activeType = "Semua";
+
+      chipsEl.innerHTML = "";
+      uniqueTypes.forEach(type => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isOn = type === activeType;
+        btn.className = isOn
+          ? "flex-none px-4 py-2 rounded-full text-xs font-bold bg-gold-500 text-black border border-gold-500 shadow-sm transition"
+          : "flex-none px-4 py-2 rounded-full text-xs font-medium bg-onyx text-stone-300 border border-gold-500/25 hover:border-gold-500/60 transition";
+        btn.textContent = type;
+        btn.addEventListener("click", () => {
+          activeType = type;
+          renderAllPackages();
+        });
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("list");
+      const countEl = document.getElementById("pkgCount");
+      const loadingEl = document.getElementById("loadingState");
+      if (loadingEl) loadingEl.classList.add("hidden");
+
+      const filtered = packages.filter(p => activeType === "Semua" || p.type === activeType);
+      countEl.textContent = filtered.length + " paket";
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl bg-onyx border border-gold-500/20 text-stone-400 text-sm">
+            Belum ada paket untuk kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const msg = `Assalamu’alaikum, saya tertarik paket ${p.name} (${p.date}). Mohon info detailnya.`;
+        const adminControls = isAdmin ? `
+          <div class="flex items-center gap-2 mt-3 pt-3 border-t border-gold-500/15">
+            <button type="button" data-edit-id="${escapeHtml(p.id)}"
+                    class="edit-pkg-btn flex-1 py-2 rounded-lg bg-stone-800 border border-gold-500/30 text-gold-400 text-xs font-semibold hover:bg-gold-500/20 transition">
+              ✏️ Edit Paket
+            </button>
+            <button type="button" data-delete-id="${escapeHtml(p.id)}" data-delete-name="${escapeHtml(p.name)}"
+                    class="delete-pkg-btn flex-1 py-2 rounded-lg bg-red-950/60 border border-red-500/30 text-red-400 text-xs font-semibold hover:bg-red-900/60 transition">
+              🗑️ Hapus
+            </button>
+          </div>
+        ` : "";
+
+        return `
+          <article class="bg-onyx border border-gold-500/25 rounded-2xl p-4 shadow-lg shadow-black/40 hover:border-gold-500/50 transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/25 px-2.5 py-0.5 rounded-full">
+                ${escapeHtml(p.type)}
+              </span>
+              <span class="text-xs font-semibold text-gold-300">
+                ✨ ${escapeHtml(p.seat)}
+              </span>
+            </div>
+
+            <h3 class="text-base font-bold text-white mt-2 mb-3">${escapeHtml(p.name)}</h3>
+
+            <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-xs text-stone-400 mb-3.5 bg-obsidian/70 rounded-xl p-3 border border-stone-800/80">
+              <div>📅 <b class="text-stone-200 font-medium">${escapeHtml(p.date)}</b></div>
+              <div>🕒 <b class="text-stone-200 font-medium">${escapeHtml(p.days)} hari</b></div>
+              <div>✈️ <b class="text-stone-200 font-medium">${escapeHtml(p.airline)}</b></div>
+              <div>🏨 <b class="text-stone-200 font-medium">${escapeHtml(p.hotel)}</b></div>
+            </div>
+
+            <div class="flex items-baseline gap-1.5 mb-3.5">
+              <span class="text-xl font-extrabold text-gold-400">${formatRp(p.price)}</span>
+              <span class="text-xs text-stone-400">/ orang</span>
+            </div>
+
+            <a target="_blank" rel="noopener" href="${waLink(msg)}"
+               class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-black font-bold text-xs shadow-md shadow-gold-500/15 hover:brightness-110 active:scale-[0.99] transition">
+              <span>💬</span>
+              <span>Pilih &amp; Tanya Paket Ini</span>
+            </a>
+
+            ${adminControls}
+          </article>
+        `;
+      }).join("");
+
+      // Pasang listener tombol edit & hapus jika mode admin aktif
+      if (isAdmin) {
+        listEl.querySelectorAll(".edit-pkg-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pkg = packages.find(item => item.id === btn.dataset.editId);
+            if (pkg) openPkgModal(pkg);
+          });
+        });
+        listEl.querySelectorAll(".delete-pkg-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            pendingDeleteId = btn.dataset.deleteId;
+            document.getElementById("deleteMsg").textContent = `Yakin ingin menghapus "${btn.dataset.deleteName}" dari katalog jamaah?`;
+            document.getElementById("deleteModal").classList.remove("hidden");
+          });
+        });
+      }
+    }
+
+    function renderAllPackages() {
+      renderChips();
+      renderList();
+    }
+
+    function updateAdminUI() {
+      const banner = document.getElementById("adminBanner");
+      const icon = document.getElementById("adminToggleIcon");
+      const text = document.getElementById("adminToggleText");
+      if (isAdmin) {
+        banner.classList.remove("hidden");
+        icon.textContent = "👁️";
+        text.textContent = "Tampilan Jamaah";
+      } else {
+        banner.classList.add("hidden");
+        icon.textContent = "🔐";
+        text.textContent = "Admin";
+      }
+      renderList();
+    }
+
+    // ====== EVENT HANDLERS ======
+
+    // 0. Tombol Download index.html
+    document.getElementById("downloadIndexBtn").addEventListener("click", downloadIndexHtml);
+
+    // 1. Toggle Mode Admin & Modal PIN
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        updateAdminUI();
+        showToast("Kembali ke Tampilan Jamaah");
+      } else {
+        pinInput.value = "";
+        pinError.classList.add("hidden");
+        pinModal.classList.remove("hidden");
+        setTimeout(() => pinInput.focus(), 50);
+      }
+    });
+
+    document.getElementById("cancelPinBtn").addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === String(config.pin || "1234")) {
+        isAdmin = true;
+        pinModal.classList.add("hidden");
+        updateAdminUI();
+        showToast("Mode Admin Aktif");
+      } else {
+        pinError.classList.remove("hidden");
+        pinInput.select();
+      }
+    });
+
+    // 2. Modal Tambah / Edit Paket
+    const pkgModal = document.getElementById("pkgModal");
+    function openPkgModal(pkg = null) {
+      document.getElementById("pkgModalTitle").textContent = pkg ? "Edit Paket Umroh" : "Tambah Paket Baru";
+      document.getElementById("pkgId").value = pkg ? pkg.id : "";
+      document.getElementById("pkgName").value = pkg ? pkg.name : "";
+      document.getElementById("pkgType").value = pkg ? pkg.type : "Reguler";
+      document.getElementById("pkgDays").value = pkg ? pkg.days : 9;
+      document.getElementById("pkgDate").value = pkg ? pkg.date : "";
+      document.getElementById("pkgAirline").value = pkg ? pkg.airline : "";
+      document.getElementById("pkgHotel").value = pkg ? pkg.hotel : "";
+      document.getElementById("pkgPrice").value = pkg ? pkg.price : "";
+      document.getElementById("pkgSeat").value = pkg ? pkg.seat : "Tersedia";
+      pkgModal.classList.remove("hidden");
+    }
+
+    document.getElementById("openAddPkgBtn").addEventListener("click", () => openPkgModal(null));
+    const closePkg = () => pkgModal.classList.add("hidden");
+    document.getElementById("closePkgModal").addEventListener("click", closePkg);
+    document.getElementById("cancelPkgBtn").addEventListener("click", closePkg);
+
+    document.getElementById("pkgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("pkgId").value.trim();
+      const pkgData = {
+        name: document.getElementById("pkgName").value.trim(),
+        type: document.getElementById("pkgType").value.trim() || "Reguler",
+        days: Number(document.getElementById("pkgDays").value) || 9,
+        date: document.getElementById("pkgDate").value.trim(),
+        airline: document.getElementById("pkgAirline").value.trim(),
+        hotel: document.getElementById("pkgHotel").value.trim(),
+        price: Number(document.getElementById("pkgPrice").value) || 0,
+        seat: document.getElementById("pkgSeat").value.trim()
+      };
+      closePkg();
+      await savePackageData(pkgData, editId);
+    });
+
+    // 3. Modal Pengaturan Travel & Logo
+    const settingsModal = document.getElementById("settingsModal");
+    const cfgLogoPreview = document.getElementById("cfgLogoPreview");
+    const cfgLogoFile = document.getElementById("cfgLogoFile");
+    const cfgLogoUrl = document.getElementById("cfgLogoUrl");
+    let draftLogo = "";
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      draftLogo = config.logo || "";
+      cfgLogoFile.value = "";
+      cfgLogoUrl.value = draftLogo.startsWith("data:") ? "" : draftLogo;
+      renderLogoInto(cfgLogoPreview, draftLogo, config.brand);
+      document.getElementById("cfgBrand").value = config.brand || "";
+      document.getElementById("cfgSub").value = config.sub || "";
+      document.getElementById("cfgWa").value = config.wa || "";
+      document.getElementById("cfgWaText").value = config.waText || "";
+      document.getElementById("cfgPpiu").value = config.ppiu || "";
+      document.getElementById("cfgPin").value = config.pin || "1234";
+      settingsModal.classList.remove("hidden");
+    });
+
+    cfgLogoFile.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        draftLogo = await compressLogoImage(file);
+        cfgLogoUrl.value = "";
+        renderLogoInto(cfgLogoPreview, draftLogo, "Preview Logo");
+      } catch (err) {
+        console.error("Gagal memproses foto logo:", err);
+        showToast("Gagal memuat foto.");
+      }
+    });
+
+    cfgLogoUrl.addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      draftLogo = url;
+      renderLogoInto(cfgLogoPreview, draftLogo, "Preview Logo");
+    });
+
+    document.getElementById("resetLogoBtn").addEventListener("click", () => {
+      draftLogo = "";
+      cfgLogoFile.value = "";
+      cfgLogoUrl.value = "";
+      renderLogoInto(cfgLogoPreview, "", "Logo Default");
+    });
+
+    const closeSettings = () => settingsModal.classList.add("hidden");
+    document.getElementById("closeSettingsModal").addEventListener("click", closeSettings);
+    document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettings);
+
+    document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newCfg = {
+        brand: document.getElementById("cfgBrand").value.trim(),
+        sub: document.getElementById("cfgSub").value.trim(),
+        wa: document.getElementById("cfgWa").value.trim(),
+        waText: document.getElementById("cfgWaText").value.trim(),
+        ppiu: document.getElementById("cfgPpiu").value.trim(),
+        pin: document.getElementById("cfgPin").value.trim() || "1234",
+        logo: draftLogo
+      };
+      closeSettings();
+      await saveConfigData(newCfg);
+    });
+
+    // 4. Modal Konfirmasi Hapus
+    const deleteModal = document.getElementById("deleteModal");
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+    });
+
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      const idToDelete = pendingDeleteId;
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+      if (idToDelete) {
+        await deletePackageData(idToDelete);
+      }
+    });
+
+    // ====== INISIALISASI APLIKASI ======
+    async function initApp() {
+      // Muat dari localStorage terlebih dahulu agar tampil instan
+      loadFromLocal();
+      renderConfig();
+      renderAllPackages();
+
+      // Jika konfigurasi Firebase tersedia di lingkungan, aktifkan sinkronisasi real-time
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const firebaseConfig = typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          db = getFirestore(app);
+          useCloud = true;
+
+          onSnapshot(doc(db, "artifacts", appId, "public", "data", "settings", "config"), (snap) => {
+            if (snap.exists()) {
+              config = { ...DEFAULT_CONFIG, ...snap.data() };
+              saveToLocal();
+              renderConfig();
+            }
+          });
+
+          onSnapshot(collection(db, "artifacts", appId, "public", "data", "packages"), (snap) => {
+            if (!snap.empty) {
+              packages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+              saveToLocal();
+              renderAllPackages();
+            }
+          });
+        } catch (err) {
+          console.warn("Berjalan dalam mode penyimpanan lokal:", err);
+          useCloud = false;
+        }
+      }
+    }
+
+    initApp();
+  </script>
+
+</body></html>
